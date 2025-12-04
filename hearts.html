@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Pink Heart for Shruti 💗</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --pink1: #ffb7d5;
+      --pink2: #ff8abb;
+      --pink3: #ff6fa5;
+      --glow: rgba(255, 168, 210, 0.9);
+      --bg1: #ffeaf3;
+      --bg2: #ffc9e0;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at top, var(--bg1), var(--bg2));
+      overflow: hidden;
+      font-family: "Poppins", sans-serif;
+    }
+
+    /* Floating sparkles */
+    .sparkle {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+      filter: blur(1px);
+      animation: floatSparkle 6s infinite ease-in-out;
+    }
+
+    @keyframes floatSparkle {
+      0% { transform: translateY(0) scale(1); opacity: 1; }
+      100% { transform: translateY(-200px) scale(0.4); opacity: 0; }
+    }
+
+    /* The Heart */
+    .heart {
+      position: relative;
+      width: 220px;
+      height: 200px;
+      background: var(--pink2);
+      transform: rotate(-45deg);
+      border-radius: 40% 40% 0 0;
+      animation: heartbeat 1.4s infinite ease-in-out;
+      box-shadow: 0 0 45px var(--glow);
+    }
+
+    .heart::before,
+    .heart::after {
+      content: "";
+      position: absolute;
+      width: 220px;
+      height: 200px;
+      background: var(--pink2);
+      border-radius: 50%;
+      box-shadow: 0 0 45px var(--glow);
+    }
+
+    .heart::before {
+      top: -110px;
+      left: 0;
+    }
+
+    .heart::after {
+      left: 110px;
+      top: 0;
+    }
+
+    @keyframes heartbeat {
+      0% { transform: rotate(-45deg) scale(1); }
+      50% { transform: rotate(-45deg) scale(1.15); }
+      100% { transform: rotate(-45deg) scale(1); }
+    }
+
+    /* Soft glowing ring */
+    .glow-ring {
+      position: absolute;
+      width: 340px;
+      height: 340px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 182, 215, 0.5), transparent 70%);
+      filter: blur(22px);
+      animation: ringPulse 4s infinite ease-in-out alternate;
+      z-index: -1;
+    }
+
+    @keyframes ringPulse {
+      0% { transform: scale(0.8); opacity: 0.6; }
+      100% { transform: scale(1.15); opacity: 1; }
+    }
+
+    /* Text */
+    h1 {
+      position: absolute;
+      bottom: 80px;
+      font-size: 1.8rem;
+      letter-spacing: 1px;
+      color: #8b2e58;
+      text-shadow: 0 0 10px white;
+      animation: fadeIn 2s ease forwards;
+      opacity: 0;
+    }
+
+    @keyframes fadeIn {
+      to { opacity: 1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Soft dust sparkles created with JS -->
+  <div id="sparkles"></div>
+
+  <!-- Glowing ring behind heart -->
+  <div class="glow-ring"></div>
+
+  <!-- The Heart -->
+  <div class="heart"></div>
+
+  <h1>Happy Birthday, Shruti 💗</h1>
+
+<script>
+  /* Generate sparkles */
+  const sparkleContainer = document.getElementById("sparkles");
+
+  for (let i = 0; i < 40; i++) {
+    const sp = document.createElement("div");
+    sp.classList.add("sparkle");
+
+    sp.style.left = Math.random() * 100 + "vw";
+    sp.style.top = (50 + Math.random() * 40) + "vh";
+    sp.style.animationDelay = Math.random() * 6 + "s";
+    sp.style.opacity = 0.6 + Math.random() * 0.4;
+
+    sparkleContainer.appendChild(sp);
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Happy Birthday, Shruti! 🎂</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Google Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-gradient: radial-gradient(circle at top left, #ffecd2 0%, #fcb69f 25%, #f6d5f7 55%, #cfd9ff 100%);
+      --glass-bg: rgba(255, 255, 255, 0.18);
+      --glass-border: rgba(255, 255, 255, 0.45);
+      --text-main: #261b33;
+      --accent-1: #ff8ba7;
+      --accent-2: #ffb347;
+      --accent-3: #8ec5fc;
+      --accent-4: #c3a3ff;
+      --shadow-soft: 0 18px 45px rgba(0, 0, 0, 0.18);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-gradient);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow: hidden;
+      color: var(--text-main);
+      position: relative;
+    }
+
+    /* Soft glow blobs in background */
+    .blob {
+      position: absolute;
+      border-radius: 999px;
+      filter: blur(60px);
+      opacity: 0.7;
+      pointer-events: none;
+      mix-blend-mode: screen;
+      animation: float 18s ease-in-out infinite alternate;
+    }
+
+    .blob.blob-1 {
+      width: 260px;
+      height: 260px;
+      background: #ff9a9e;
+      top: -60px;
+      left: -40px;
+    }
+
+    .blob.blob-2 {
+      width: 320px;
+      height: 320px;
+      background: #fad0c4;
+      bottom: -120px;
+      right: -40px;
+      animation-delay: 3s;
+    }
+
+    .blob.blob-3 {
+      width: 200px;
+      height: 200px;
+      background: #a18cd1;
+      bottom: 10%;
+      left: 15%;
+      animation-delay: 6s;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      100% {
+        transform: translate3d(30px, -20px, 0) scale(1.08);
+      }
+    }
+
+    /* Confetti */
+    .confetti-container {
+      position: fixed;
+      inset: 0;
+      overflow: hidden;
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      width: 8px;
+      height: 16px;
+      border-radius: 2px;
+      opacity: 0.9;
+      animation: confetti-fall 3s linear infinite;
+    }
+
+    @keyframes confetti-fall {
+      0% {
+        transform: translate3d(0, -10vh, 0) rotateZ(0deg);
+      }
+      100% {
+        transform: translate3d(0, 110vh, 0) rotateZ(360deg);
+      }
+    }
+
+    /* Balloons */
+    .balloon {
+      position: absolute;
+      width: 70px;
+      height: 90px;
+      border-radius: 50% 50% 50% 50%;
+      background: #ff9a9e;
+      opacity: 0.8;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
+      animation: balloon-float 12s ease-in-out infinite;
+      z-index: 1;
+    }
+
+    .balloon::after {
+      content: "";
+      position: absolute;
+      left: 50%;
+      bottom: -45px;
+      width: 2px;
+      height: 48px;
+      background: rgba(0, 0, 0, 0.18);
+      transform: translateX(-50%);
+    }
+
+    .balloon.balloon-1 {
+      background: #ffb3c6;
+      left: 8%;
+      bottom: -100px;
+      animation-delay: 0s;
+    }
+
+    .balloon.balloon-2 {
+      background: #c3f0ca;
+      left: 78%;
+      bottom: -120px;
+      animation-delay: 2.5s;
+    }
+
+    .balloon.balloon-3 {
+      background: #a0e7e5;
+      left: 50%;
+      bottom: -140px;
+      animation-delay: 4s;
+    }
+
+    @keyframes balloon-float {
+      0% {
+        transform: translate3d(0, 0, 0) scale(1);
+      }
+      50% {
+        transform: translate3d(-10px, -40vh, 0) scale(1.03);
+      }
+      100% {
+        transform: translate3d(10px, -90vh, 0) scale(0.98);
+      }
+    }
+
+    /* Main card */
+    .card {
+      position: relative;
+      z-index: 10;
+      max-width: 720px;
+      width: 100%;
+      padding: 32px 26px 28px;
+      border-radius: 26px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      backdrop-filter: blur(18px) saturate(140%);
+      box-shadow: var(--shadow-soft);
+    }
+
+    @media (min-width: 768px) {
+      .card {
+        padding: 40px 44px 36px;
+        border-radius: 30px;
+      }
+    }
+
+    .card-top-label {
+      font-size: 0.8rem;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      font-weight: 500;
+      opacity: 0.8;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .card-top-label span.dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-2), var(--accent-4));
+      box-shadow: 0 0 10px rgba(255, 179, 71, 0.8);
+    }
+
+    .heading {
+      font-family: "Playfair Display", "Times New Roman", serif;
+      font-size: clamp(2.2rem, 3vw + 1.5rem, 3.2rem);
+      line-height: 1.1;
+      margin-bottom: 10px;
+    }
+
+    .heading span.accent {
+      background: linear-gradient(120deg, var(--accent-1), var(--accent-2), var(--accent-4));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      text-shadow: 0 0 25px rgba(255, 255, 255, 0.4);
+    }
+
+    .subtitle {
+      font-size: 0.98rem;
+      opacity: 0.88;
+      max-width: 540px;
+      line-height: 1.6;
+      margin-bottom: 22px;
+    }
+
+    .subtitle strong {
+      font-weight: 500;
+    }
+
+    .divider {
+      height: 1px;
+      width: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent 0%,
+        rgba(255, 255, 255, 0.8) 15%,
+        rgba(255, 255, 255, 0.4) 50%,
+        rgba(255, 255, 255, 0.8) 85%,
+        transparent 100%
+      );
+      margin: 18px 0 18px;
+      opacity: 0.8;
+    }
+
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px 24px;
+      font-size: 0.85rem;
+      opacity: 0.9;
+      margin-bottom: 18px;
+    }
+
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.5);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.65));
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.8rem;
+    }
+
+    .pill .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent-3);
+    }
+
+    .pill span.label {
+      text-transform: uppercase;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      font-size: 0.7rem;
+      opacity: 0.9;
+    }
+
+    .pill span.value {
+      font-weight: 400;
+    }
+
+    .wish-message {
+      font-size: 0.96rem;
+      line-height: 1.7;
+      opacity: 0;
+      transform: translateY(6px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
+      max-width: 540px;
+    }
+
+    .wish-message.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Button row */
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      margin-top: 20px;
+    }
+
+    .primary-btn {
+      position: relative;
+      padding: 11px 22px;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: #3a2438;
+      background-image: linear-gradient(135deg, #ffd1ff, #fbf0c4, #ffe4c6);
+      box-shadow: 0 14px 30px rgba(255, 144, 164, 0.35);
+      transition: transform 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .primary-btn span.sparkle {
+      font-size: 1rem;
+      display: inline-block;
+      transform-origin: center;
+    }
+
+    .primary-btn:hover {
+      transform: translateY(-1px) scale(1.02);
+      box-shadow: 0 18px 40px rgba(255, 144, 164, 0.5);
+    }
+
+    .primary-btn:active {
+      transform: translateY(0) scale(0.99);
+      box-shadow: 0 8px 22px rgba(255, 144, 164, 0.35);
+    }
+
+    .secondary-note {
+      font-size: 0.8rem;
+      opacity: 0.75;
+      max-width: 260px;
+      line-height: 1.5;
+    }
+
+    .secondary-note span {
+      font-weight: 500;
+    }
+
+    /* Footer */
+    .footer {
+      margin-top: 20px;
+      font-size: 0.78rem;
+      opacity: 0.7;
+    }
+  </style>
+</head>
+<body>
+  <!-- soft glow background blobs -->
+  <div class="blob blob-1"></div>
+  <div class="blob blob-2"></div>
+  <div class="blob blob-3"></div>
+
+  <!-- Confetti -->
+  <div class="confetti-container"></div>
+
+  <!-- Balloons -->
+  <div class="balloon balloon-1"></div>
+  <div class="balloon balloon-2"></div>
+  <div class="balloon balloon-3"></div>
+
+  <!-- Main birthday card -->
+  <main class="card">
+    <div class="card-top-label">
+      <span class="dot"></span>
+      <span>Today is quietly magical</span>
+    </div>
+
+    <h1 class="heading">
+      Happy Birthday,
+      <span class="accent">Shruti 🎂</span>
+    </h1>
+
+    <p class="subtitle">
+      Another year of <strong>soft growth, loud laughter, and secret wishes</strong>.
+      This page exists just to pause the world for a second and say:
+      you’ve done so beautifully, even on the days no one was clapping.
+    </p>
+
+    <div class="divider"></div>
+
+    <section class="meta-row">
+      <div class="pill">
+        <span class="dot"></span>
+        <span class="label">today</span>
+        <span class="value">Your little universe celebration</span>
+      </div>
+
+      <div class="pill">
+        <span class="dot"></span>
+        <span class="label">mode</span>
+        <span class="value">Romanticizing your own life ✨</span>
+      </div>
+    </section>
+
+    <p id="wish-message" class="wish-message">
+      May this year feel like a gentle sunrise: slow, warm, and soft on your heart.
+      May you meet kinder versions of yourself, softer rooms, louder laughter,
+      and people who don’t make you question your worth for even a second.
+      <br /><br />
+      You are allowed to take up space, to change your mind, to start again,
+      and to choose yourself every single time.  
+      <strong>Happy birthday, you beautiful work in progress. 🌸</strong>
+    </p>
+
+    <div class="actions">
+      <button id="wish-btn" class="primary-btn">
+        <span class="sparkle">✨</span>
+        <span>Make a birthday wish</span>
+      </button>
+
+      <p class="secondary-note">
+        Close your eyes for <span>3 seconds</span>,
+        think of the life you want —  
+        this page is your tiny portal to that version of you.
+      </p>
+    </div>
+
+    <div class="footer">
+      Built with a lot of love, a bit of code, and the belief that
+      you deserve soft, golden days. 💛
+    </div>
+  </main>
+
+  <script>
+    const confettiContainer = document.querySelector(".confetti-container");
+    const wishBtn = document.getElementById("wish-btn");
+    const wishMessage = document.getElementById("wish-message");
+
+    const colors = ["#ff8ba7", "#ffb347", "#8ec5fc", "#c3a3ff", "#f9f871"];
+
+    function launchConfetti() {
+      confettiContainer.innerHTML = "";
+
+      const pieces = 120;
+      for (let i = 0; i < pieces; i++) {
+        const piece = document.createElement("div");
+        piece.classList.add("confetti-piece");
+
+        const left = Math.random() * 100;
+        const delay = Math.random() * 2;
+        const duration = 2.5 + Math.random() * 1.5;
+        const color = colors[Math.floor(Math.random() * colors.length)];
+
+        piece.style.left = left + "vw";
+        piece.style.backgroundColor = color;
+        piece.style.animationDelay = delay + "s";
+        piece.style.animationDuration = duration + "s";
+
+        confettiContainer.appendChild(piece);
+      }
+
+      // Clean up after animation so it doesn’t keep adding forever
+      setTimeout(() => {
+        confettiContainer.innerHTML = "";
+      }, 4000);
+    }
+
+    // Initial subtle confetti when page loads
+    window.addEventListener("load", () => {
+      setTimeout(launchConfetti, 500);
+    });
+
+    // Button: show wish + confetti
+    wishBtn.addEventListener("click", () => {
+      launchConfetti();
+
+      // Show the hidden birthday note
+      wishMessage.classList.add("show");
+
+      // Tiny sparkle wiggle
+      const sparkle = wishBtn.querySelector(".sparkle");
+      sparkle.style.transform = "scale(1.3) rotate(12deg)";
+      setTimeout(() => {
+        sparkle.style.transform = "scale(1) rotate(0deg)";
+      }, 300);
+    });
+  </script>
+</body>
+</html>
